@@ -1,0 +1,14 @@
+{
+  "name": "frameflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FrameFlow 摄影指导助手（Render 部署副本，零第三方依赖）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "hash-password": "node server.js --hash-password"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

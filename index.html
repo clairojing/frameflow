@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrameFlow · 让每一次拍摄，都有灵感</title>
+<meta name="description" content="FrameFlow 是面向大学生与摄影爱好者的 AI 智能摄影创作助手。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="inner head-row">
+    <a class="brand" href="#top">
+      <span class="brand-mark"></span>
+      <span class="brand-name">FrameFlow</span>
+    </a>
+    <nav class="nav">
+      <a href="#lab">灵感实验室</a>
+      <a href="#doctor">AI 照片诊断</a>
+      <a href="#nextshot">下一张怎么拍</a>
+    </nav>
+  </div>
+
+  <div class="inner hero" id="top">
+    <p class="eyebrow">摄影创作助手 / 大学生与摄影爱好者</p>
+    <h1 class="title">让每一次拍摄，<br>都有灵感。</h1>
+    <p class="lede">不知道拍什么、不会构图、拍完不知道怎么改进。<br class="only-wide">FrameFlow 把这些难题拆成一份份可以照着拍的方案。</p>
+  </div>
+</header>
+
+<main>
+  <!-- 三个功能入口 -->
+  <section class="inner features" aria-labelledby="features-title">
+    <h2 class="section-title" id="features-title"><span>01</span> 三个入口，从灵感到改进</h2>
+    <div class="feature-grid">
+      <article class="card feature" id="lab">
+        <p class="card-no">F—01</p>
+        <h3>灵感实验室</h3>
+        <p class="card-desc">输入一个模糊的想法，得到主题、场景与构图的具体组合。</p>
+        <button class="link-btn" type="button" data-action="focus-form" data-seed="灵感实验室">去生成方案 ↓</button>
+      </article>
+      <article class="card feature" id="doctor">
+        <p class="card-no">F—02</p>
+        <h3>AI 照片诊断</h3>
+        <p class="card-desc">回看已经拍下的照片，找出构图、光线与时机上真正的问题。</p>
+        <button class="link-btn" type="button" data-action="goto-diagnose">上传照片诊断 ↓</button>
+      </article>
+      <article class="card feature" id="next">
+        <p class="card-no">F—03</p>
+        <h3>下一张怎么拍</h3>
+        <p class="card-desc">基于上一张的不足，给出下一张的动作、机位与等待时机。</p>
+        <button class="link-btn" type="button" data-action="goto-nextshot">查看改进建议 ↓</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- 拍摄主题输入 -->
+  <section class="inner studio" aria-labelledby="studio-title">
+    <h2 class="section-title" id="studio-title"><span>02</span> 生成拍摄方案</h2>
+
+    <form class="studio-form" id="plan-form" novalidate>
+      <div class="field">
+        <label for="topic">拍摄主题</label>
+        <input id="topic" name="topic" type="text" autocomplete="off"
+               placeholder="例如：校园里的傍晚、雨天窗前、毕业前最后一次合照……">
+      </div>
+
+      <div class="preset-block">
+        <div class="preset-head">
+          <p class="preset-title">主题灵感</p>
+          <button class="shuffle-btn" type="button" id="topic-shuffle" aria-label="换一批主题灵感"><span class="icon">↻</span> 换一换</button>
+        </div>
+        <p class="preset-sub">单选 · 可与上方自由输入组合</p>
+        <div class="preset-chips" id="topic-presets"></div>
+      </div>
+
+      <div class="preset-block">
+        <div class="preset-head">
+          <p class="preset-title">场景推荐</p>
+          <button class="shuffle-btn" type="button" id="scene-shuffle" aria-label="换一批场景推荐"><span class="icon">↻</span> 换一换</button>
+        </div>
+        <p class="preset-sub">多选 · 最多 3 个 · 可留空</p>
+        <div class="preset-chips" id="scene-presets"></div>
+      </div>
+
+      <div class="preset-block">
+        <div class="preset-head">
+          <p class="preset-title">风格取向</p>
+          <button class="shuffle-btn" type="button" id="style-shuffle" aria-label="换一批风格取向"><span class="icon">↻</span> 换一换</button>
+        </div>
+        <p class="preset-sub">多选 · 最多 2 个 · 点击已选中可取消</p>
+        <div class="preset-chips" id="style-presets"></div>
+      </div>
+
+      <div class="preset-block">
+        <div class="preset-head">
+          <p class="preset-title">拍摄时间</p>
+          <button class="shuffle-btn" type="button" id="time-shuffle" aria-label="换一批拍摄时间"><span class="icon">↻</span> 换一换</button>
+        </div>
+        <p class="preset-sub">单选 · 可留空</p>
+        <div class="preset-chips" id="time-presets"></div>
+      </div>
+
+      <div class="combo-row">
+        <button class="combo-btn" type="button" id="combo-btn">随机组合一组</button>
+        <p class="combo-sub">随机结果只填进选项、可手动修改，不调用 AI；点「生成拍摄方案」时才真正调用 AI。</p>
+      </div>
+
+      <div class="submit-row">
+        <button class="primary-btn" type="submit" id="generate-btn">生成拍摄方案</button>
+        <p class="hint" id="form-hint" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <p class="badge" id="ai-status">正在检查 AI 服务…</p>
+  </section>
+
+  <!-- 摄影方案展示区 -->
+  <section class="inner result-wrap" id="result-section">
+    <div class="result-empty" id="result-empty">
+      <p class="empty-k">还没有方案</p>
+      <p>在上方写下一个主题，选择你想要的风格，<br>FrameFlow 会为你排出一份可以照着拍的计划。</p>
+    </div>
+
+    <div class="loading" id="loading" hidden>
+      <p class="loading-k">AI 正在构思你的摄影方案…</p>
+      <p class="loading-s">通常需要 20 秒左右，请勿关闭页面</p>
+    </div>
+
+    <div class="error-box" id="result-error" hidden>
+      <p class="error-k" id="error-k">生成失败</p>
+      <p class="error-m" id="error-m"></p>
+    </div>
+
+    <article class="result" id="result" hidden>
+      <header class="result-head">
+        <div>
+          <p class="result-eyebrow" id="r-style">风格</p>
+          <h2 class="result-title" id="r-topic">拍摄主题</h2>
+        </div>
+        <p class="result-sub" id="r-sub"></p>
+      </header>
+
+      <div class="result-body single">
+        <section class="block">
+          <h3 class="block-title">整体创作思路</h3>
+          <p class="block-body" id="r-concept"></p>
+        </section>
+      </div>
+
+      <section class="shots-wrap">
+        <h3 class="block-title">五个分镜</h3>
+        <ol class="shots" id="r-shots"></ol>
+      </section>
+
+      <!-- NASA 视觉参考（Phase B.2/B.4）：默认隐藏，仅匹配题材且有合格结果时展示 -->
+      <p class="refs-loading" id="r-refs-loading" hidden>正在检索视觉参考…</p>
+      <section class="refs-wrap" id="r-refs" hidden>
+        <h3 class="block-title">视觉参考 · NASA 公开影像</h3>
+        <p class="ref-ctx" id="r-ref-ctx" hidden></p>
+        <div class="ref-cards" id="r-ref-cards"></div>
+        <p class="ref-note" id="r-ref-note"></p>
+        <div class="ref-foot">
+          <p class="ref-status" id="r-ref-status" role="status" aria-live="polite"></p>
+          <button class="ghost-btn ref-refresh" type="button" id="ref-refresh-btn" hidden>换一批</button>
+        </div>
+      </section>
+
+      <section class="block wide">
+        <h3 class="block-title">拍摄注意事项</h3>
+        <ul class="tips" id="r-notes"></ul>
+      </section>
+
+      <footer class="result-foot">
+        <button class="ghost-btn" type="button" id="regen-btn">再要一版</button>
+        <button class="ghost-btn" type="button" id="copy-btn">复制方案文本</button>
+        <button class="ghost-btn" type="button" id="clear-btn">清空</button>
+      </footer>
+    </article>
+  </section>
+
+  <!-- AI 照片诊断 -->
+  <section class="inner diagnose-wrap" id="diagnose" aria-labelledby="diagnose-title">
+    <h2 class="section-title" id="diagnose-title"><span>03</span> AI 照片诊断</h2>
+    <p class="diagnose-lede">上传一张已经拍下的照片，AI 会真实读取画面，从构图、光线、色彩等方面给出诊断与三条改进建议。<br class="only-wide">照片只用于本次分析，不会保存在服务器上。</p>
+
+    <div class="diag-panel">
+      <div class="dz" id="dz">
+        <input type="file" id="diag-file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+        <div class="dz-empty" id="dz-empty">
+          <p class="dz-k">选择一张照片</p>
+          <p class="dz-s">支持 JPG / PNG / WebP，不超过 10MB</p>
+          <button class="ghost-btn" type="button" id="dz-pick">浏览图片</button>
+        </div>
+        <figure class="dz-preview" id="dz-preview" hidden>
+          <img id="diag-img" alt="待诊断照片的预览">
+          <figcaption class="dz-meta">
+            <p class="dz-name" id="diag-name"></p>
+            <button class="ghost-btn" type="button" id="dz-repick">重新选择</button>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="diag-side">
+        <button class="primary-btn" type="button" id="diag-btn" disabled>开始诊断</button>
+        <p class="hint" id="diag-hint" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="loading" id="diag-loading" hidden>
+      <p class="loading-k">AI 正在读取你的照片…</p>
+      <p class="loading-s">通常需要 20 秒左右，请勿关闭页面</p>
+    </div>
+
+    <div class="error-box" id="diag-error" hidden>
+      <p class="error-k" id="diag-error-k">诊断失败</p>
+      <p class="error-m" id="diag-error-m"></p>
+    </div>
+
+    <article class="result diag-result" id="diag-result" hidden>
+      <header class="result-head">
+        <div>
+          <p class="result-eyebrow">诊断报告 / 真实读图生成</p>
+          <h2 class="result-title">照片诊断结果</h2>
+        </div>
+        <p class="result-sub" id="diag-model"></p>
+      </header>
+
+      <div class="result-body">
+        <section class="block wide">
+          <h3 class="block-title">整体评价</h3>
+          <p class="block-body" id="d-overall"></p>
+        </section>
+        <section class="block">
+          <h3 class="block-title">构图分析</h3>
+          <p class="block-body" id="d-composition"></p>
+        </section>
+        <section class="block">
+          <h3 class="block-title">光线分析</h3>
+          <p class="block-body" id="d-light"></p>
+        </section>
+        <section class="block">
+          <h3 class="block-title">色彩分析</h3>
+          <p class="block-body" id="d-color"></p>
+        </section>
+        <section class="block">
+          <h3 class="block-title">主体与画面表达</h3>
+          <p class="block-body" id="d-subject"></p>
+        </section>
+      </div>
+
+      <section class="block wide">
+        <h3 class="block-title">三条改进建议</h3>
+        <ul class="tips" id="d-suggestions"></ul>
+      </section>
+
+      <footer class="result-foot">
+        <button class="ghost-btn" type="button" id="diag-again">再诊断一次</button>
+        <button class="ghost-btn" type="button" id="diag-clear">清空</button>
+      </footer>
+    </article>
+  </section>
+
+  <!-- 下一张怎么拍 -->
+  <section class="inner nextshot-wrap" id="nextshot" aria-labelledby="nextshot-title">
+    <h2 class="section-title" id="nextshot-title"><span>04</span> 下一张怎么拍</h2>
+    <p class="diagnose-lede">拍完一张不满意？上传它，FrameFlow 会真实读取画面，结合这一张的不足，告诉你下一张该站哪里、怎么构图、等什么光线。<br class="only-wide">照片只用于本次分析，不会保存在服务器上。</p>
+
+    <div class="diag-panel">
+      <div class="dz" id="ns-dz">
+        <input type="file" id="ns-file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+        <div class="dz-empty" id="ns-empty">
+          <p class="dz-k">选择上一张照片</p>
+          <p class="dz-s">支持 JPG / PNG / WebP，不超过 10MB</p>
+          <button class="ghost-btn" type="button" id="ns-pick">浏览图片</button>
+        </div>
+        <figure class="dz-preview" id="ns-preview" hidden>
+          <img id="ns-img" alt="上一张照片的预览">
+          <figcaption class="dz-meta">
+            <p class="dz-name" id="ns-name"></p>
+            <button class="ghost-btn" type="button" id="ns-repick">重新选择</button>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="diag-side">
+        <button class="primary-btn" type="button" id="ns-btn" disabled>开始分析</button>
+        <p class="hint" id="ns-hint" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="result-empty" id="ns-result-empty">
+      <p class="empty-k">还没有分析结果</p>
+      <p>上传照片并点击「开始分析」，AI 会真实读图，<br>告诉你这一张好在哪、该改哪、下一张怎么拍。</p>
+    </div>
+
+    <div class="loading" id="ns-loading" hidden>
+      <p class="loading-k">AI 正在读你的照片，构思下一张…</p>
+      <p class="loading-s">通常需要 20 秒左右，请勿关闭页面</p>
+    </div>
+
+    <div class="error-box" id="ns-error" hidden>
+      <p class="error-k" id="ns-error-k">分析失败</p>
+      <p class="error-m" id="ns-error-m"></p>
+    </div>
+
+    <article class="result diag-result" id="ns-result" hidden>
+      <header class="result-head">
+        <div>
+          <p class="result-eyebrow">下一张建议 / 真实读图生成</p>
+          <h2 class="result-title">下一张怎么拍</h2>
+        </div>
+        <p class="result-sub" id="ns-model"></p>
+      </header>
+
+      <div class="result-body single">
+        <section class="block">
+          <h3 class="block-title">照片观察</h3>
+          <p class="block-body" id="ns-observation"></p>
+        </section>
+        <section class="block">
+          <h3 class="block-title">当前画面优点</h3>
+          <p class="block-body" id="ns-strengths"></p>
+        </section>
+      </div>
+
+      <section class="block wide">
+        <h3 class="block-title">改进建议</h3>
+        <ul class="tips" id="ns-improvements"></ul>
+      </section>
+
+      <section class="block wide">
+        <h3 class="block-title">下一张怎么拍</h3>
+        <div class="shot-fields" id="ns-next"></div>
+      </section>
+
+      <section class="block wide">
+        <h3 class="block-title">具体执行步骤</h3>
+        <ol class="steps" id="ns-steps"></ol>
+      </section>
+
+      <footer class="result-foot">
+        <button class="ghost-btn" type="button" id="ns-again">再分析一次</button>
+        <button class="ghost-btn" type="button" id="ns-clear">清空</button>
+      </footer>
+    </article>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="inner foot-row">
+    <p class="foot-brand">FrameFlow</p>
+    <p>让每一次拍摄，都有灵感。</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
